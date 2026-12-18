@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Power Energies Pvt Ltd — Solar Solutions & Live Bill Calculator | Karachi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #07131d;
+      --navy-2: #0d2133;
+      --emerald: #10b981;
+      --emerald-dark: #059669;
+      --amber: #f59e0b;
+      --amber-soft: #fef3c7;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: 100%; max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+
+    /* Subtle Mockup Banner */
+    .demo-banner {
+      background: linear-gradient(90deg, #059669, #0d9488);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+      padding: 8px 14px;
+      letter-spacing: 0.2px;
+    }
+    .demo-banner a { text-decoration: underline; color: #fef08a; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(7, 19, 29, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      color: #fff;
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 70px; gap: 16px;
+    }
+    .logo { display: flex; align-items: center; gap: 11px; }
+    .logo-mark {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: linear-gradient(135deg, #f59e0b 0%, #10b981 100%);
+      display: grid; place-items: center;
+      font-size: 20px; color: #07131d; font-weight: 800;
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.35);
+    }
+    .logo-text strong { display: block; font-size: 16px; font-weight: 800; letter-spacing: -0.3px; }
+    .logo-text span { display: block; font-size: 11px; color: #94a3b8; font-weight: 600; margin-top: -2px; }
+    .nav-links { display: flex; align-items: center; gap: 26px; font-size: 14px; font-weight: 600; color: #cbd5e1; }
+    .nav-links a:hover { color: #34d399; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 20px; border-radius: 12px; font-size: 14px; font-weight: 700;
+      cursor: pointer; border: none; transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(16, 185, 129, 0.32);
+    }
+    .btn-primary:hover { box-shadow: 0 14px 30px rgba(16, 185, 129, 0.45); }
+    .btn-amber {
+      background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+      color: #07131d;
+      box-shadow: 0 10px 24px rgba(245, 158, 11, 0.28);
+    }
+    .btn-ghost {
+      background: rgba(255,255,255,0.08);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.18);
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,0.14); }
+    .btn-sm { padding: 9px 15px; font-size: 13px; border-radius: 10px; }
+
+    /* Hero */
+    .hero {
+      background:
+        radial-gradient(circle at 82% 18%, rgba(245, 158, 11, 0.22), transparent 36%),
+        radial-gradient(circle at 14% 75%, rgba(16, 185, 129, 0.22), transparent 40%),
+        linear-gradient(160deg, #07131d 0%, #0b1f30 58%, #071821 100%);
+      color: #fff;
+      padding: 64px 0 74px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 44px;
+      align-items: center;
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      color: #6ee7b7;
+      font-size: 12px; font-weight: 700;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-size: clamp(32px, 4.4vw, 52px);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -1.2px;
+      margin-bottom: 18px;
+    }
+    .hero h1 span {
+      background: linear-gradient(90deg, #34d399, #fbbf24);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p.lead {
+      font-size: 16.5px; color: #cbd5e1; max-width: 540px; margin-bottom: 26px; font-weight: 500;
+    }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 30px; }
+    .hero-trust {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+      padding-top: 22px; border-top: 1px solid rgba(255,255,255,0.12);
+    }
+    .trust-item strong { display: block; font-size: 20px; font-weight: 800; color: #fff; }
+    .trust-item span { font-size: 12px; color: #94a3b8; font-weight: 600; }
+
+    /* Hero Snapshot Card */
+    .hero-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.16);
+      backdrop-filter: blur(18px);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.35);
+    }
+    .hc-top {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 16px;
+    }
+    .hc-top h3 { font-size: 14px; color: #e2e8f0; font-weight: 700; }
+    .hc-badge {
+      font-size: 11px; font-weight: 800; color: #052e16; background: #34d399;
+      padding: 4px 10px; border-radius: 99px;
+    }
+    .hc-big {
+      background: linear-gradient(135deg, rgba(16,185,129,0.18), rgba(245,158,11,0.14));
+      border: 1px solid rgba(52,211,153,0.3);
+      border-radius: 16px; padding: 18px; margin-bottom: 14px;
+    }
+    .hc-big span { font-size: 12px; color: #a7f3d0; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; }
+    .hc-big strong { display: block; font-size: 34px; font-weight: 800; color: #fff; margin: 2px 0; }
+    .hc-big small { font-size: 12.5px; color: #fde68a; font-weight: 600; }
+    .hc-rows { display: grid; gap: 10px; }
+    .hc-row {
+      display: flex; justify-content: space-between; align-items: center;
+      background: rgba(7, 19, 29, 0.55); border: 1px solid rgba(255,255,255,0.08);
+      padding: 11px 14px; border-radius: 12px; font-size: 13px;
+    }
+    .hc-row span { color: #cbd5e1; font-weight: 600; }
+    .hc-row strong { color: #fff; font-weight: 800; }
+
+    /* Section Base */
+    section { padding: 72px 0; }
+    .sec-head { text-align: center; max-width: 660px; margin: 0 auto 40px; }
+    .sec-kicker {
+      display: inline-block; font-size: 12px; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 1px; color: var(--emerald-dark); background: #d1fae5;
+      padding: 5px 12px; border-radius: 99px; margin-bottom: 10px;
+    }
+    .sec-head h2 { font-size: clamp(26px, 3vw, 36px); font-weight: 800; letter-spacing: -0.7px; margin-bottom: 10px; color: var(--ink); }
+    .sec-head p { color: var(--muted); font-size: 15.5px; }
+
+    /* Interactive Calculator */
+    .calc-wrap {
+      background: #fff; border: 1.5px solid var(--line); border-radius: 24px;
+      padding: 32px; box-shadow: 0 20px 50px rgba(15, 23, 42, 0.06);
+      display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 34px; align-items: stretch;
+    }
+    .calc-label { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+    .calc-label span { font-size: 14px; font-weight: 700; color: var(--ink); }
+    .calc-label strong { font-size: 26px; font-weight: 800; color: var(--emerald-dark); }
+    input[type="range"] {
+      width: 100%; height: 10px; border-radius: 99px; appearance: none;
+      background: linear-gradient(90deg, #10b981, #f59e0b); outline: none; cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      appearance: none; width: 24px; height: 24px; border-radius: 50%;
+      background: #07131d; border: 3px solid #fff; box-shadow: 0 3px 12px rgba(0,0,0,0.3);
+    }
+    .quick-bills { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 22px; }
+    .chip {
+      padding: 7px 13px; border-radius: 99px; font-size: 12.5px; font-weight: 700;
+      border: 1.5px solid var(--line); background: #f8fafc; color: #334155; cursor: pointer;
+    }
+    .chip.active, .chip:hover { border-color: var(--emerald); background: #ecfdf5; color: #065f46; }
+    .mode-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+    .mode-btn {
+      padding: 12px; border-radius: 12px; border: 1.5px solid var(--line); background: #fff;
+      font-weight: 700; font-size: 13px; cursor: pointer; color: #334155; text-align: left;
+    }
+    .mode-btn small { display: block; font-size: 11px; color: #64748b; font-weight: 500; margin-top: 2px; }
+    .mode-btn.active { border-color: #10b981; background: #ecfdf5; color: #064e3b; }
+    .calc-note {
+      background: #fffbeb; border: 1px solid #fde68a; border-radius: 12px;
+      padding: 12px 14px; font-size: 12.5px; color: #92400e; font-weight: 600;
+    }
+    .calc-result {
+      background: linear-gradient(155deg, #07131d 0%, #0d2a29 100%);
+      color: #fff; border-radius: 20px; padding: 26px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
+    }
+    .res-head span { font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.8px; color: #6ee7b7; }
+    .res-head strong { display: block; font-size: 38px; font-weight: 800; line-height: 1.1; margin-top: 4px; color: #fff; }
+    .res-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .res-box {
+      background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px; padding: 12px;
+    }
+    .res-box span { display: block; font-size: 11px; color: #94a3b8; font-weight: 700; }
+    .res-box strong { display: block; font-size: 17px; color: #fff; font-weight: 800; margin-top: 2px; }
+    .res-box.highlight strong { color: #fde047; }
+
+    /* Packages */
+    .pkg-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .pkg-card {
+      background: #fff; border: 1.5px solid var(--line); border-radius: 20px; padding: 26px;
+      display: flex; flex-direction: column; justify-content: space-between; position: relative;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .pkg-card:hover { transform: translateY(-4px); box-shadow: 0 18px 36px rgba(15, 23, 42, 0.08); }
+    .pkg-card.popular {
+      border-color: var(--emerald); box-shadow: 0 16px 40px rgba(16, 185, 129, 0.14);
+    }
+    .pop-tag {
+      position: absolute; top: -12px; right: 20px;
+      background: linear-gradient(90deg, #10b981, #059669); color: #fff;
+      font-size: 11px; font-weight: 800; padding: 4px 12px; border-radius: 99px;
+      letter-spacing: 0.4px;
+    }
+    .pkg-card h3 { font-size: 22px; font-weight: 800; margin-bottom: 4px; }
+    .pkg-sub { font-size: 13px; color: var(--muted); font-weight: 600; margin-bottom: 16px; }
+    .pkg-price { font-size: 26px; font-weight: 800; color: var(--navy); margin-bottom: 18px; }
+    .pkg-price small { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .pkg-list { list-style: none; display: grid; gap: 10px; margin-bottom: 22px; font-size: 13.5px; color: #334155; font-weight: 600; }
+    .pkg-list li::before { content: "✓"; color: var(--emerald-dark); font-weight: 900; margin-right: 8px; }
+
+    /* Process */
+    .steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .step-card {
+      background: #fff; border: 1.5px solid var(--line); border-radius: 18px; padding: 22px;
+    }
+    .step-num {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: #ecfdf5; color: #059669; font-weight: 800; font-size: 15px;
+      display: grid; place-items: center; margin-bottom: 12px;
+    }
+    .step-card h4 { font-size: 16px; font-weight: 800; margin-bottom: 6px; }
+    .step-card p { font-size: 13.5px; color: var(--muted); }
+
+    /* Reviews + Location */
+    .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .rev-card {
+      background: #fff; border: 1.5px solid var(--line); border-radius: 18px; padding: 22px;
+    }
+    .stars { color: #f59e0b; font-size: 16px; margin-bottom: 8px; letter-spacing: 2px; }
+    .rev-card p { font-size: 14px; color: #334155; margin-bottom: 12px; font-weight: 500; }
+    .rev-author { font-size: 13px; font-weight: 800; color: var(--ink); }
+    .rev-author span { display: block; font-size: 11.5px; font-weight: 600; color: var(--muted); }
+
+    /* CTA Band */
+    .cta-band {
+      background: linear-gradient(135deg, #07131d 0%, #064e3b 100%);
+      color: #fff; border-radius: 26px; padding: 44px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px;
+    }
+    .cta-band h2 { font-size: clamp(24px, 3vw, 32px); font-weight: 800; margin-bottom: 6px; }
+    .cta-band p { color: #d1fae5; font-size: 15px; max-width: 560px; }
+
+    /* Footer */
+    footer {
+      background: #07131d; color: #94a3b8; padding: 40px 0 28px; margin-top: 40px;
+      font-size: 13.5px;
+    }
+    .foot-grid { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; padding-bottom: 24px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .foot-bottom { padding-top: 18px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 12px; }
+    .foot-bottom a { color: #34d399; font-weight: 700; }
+
+    @media (max-width: 900px) {
+      .hero-grid, .calc-wrap, .pkg-grid, .steps-grid, .reviews-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .cta-band { padding: 28px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-banner">
+    ⚡ Live 1-Page Website Mockup crafted exclusively for <strong>Power Energies Pvt Ltd</strong> (Interactive Solar Calculator inside!) — Prepared by <a href="https://lumasofts.com" target="_blank">Luma Softs</a>
+  </div>
+
+  <header>
+    <div class="container nav">
+      <a href="#top" class="logo">
+        <div class="logo-mark">☀</div>
+        <div class="logo-text">
+          <strong>POWER ENERGIES</strong>
+          <span>Pvt. Ltd. • PECHS, Karachi</span>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="#calculator">Bill Calculator</a>
+        <a href="#packages">Solar Packages</a>
+        <a href="#process">Net Metering</a>
+        <a href="#reviews">Reviews</a>
+      </nav>
+      <a class="btn btn-primary btn-sm" href="https://wa.me/923062800348?text=Assalam-o-Alaikum%20Engr.%20Adeel%2C%20mujhe%20solar%20system%20quotation%20chahiye." target="_blank">
+        WhatsApp Quote
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="pill">★ 5.0 Google Rated • Main Tariq Road, PECHS, Karachi</div>
+          <h1>Slash Your K-Electric Bill By Up To <span>90% With Solar.</span></h1>
+          <p class="lead">
+            Engineered by <strong>Engr. Adeel Saleem</strong> &amp; team — Tier-1 N-Type Bifacial panels, On-Grid Net Metering, and Hybrid battery backup systems installed cleanly for Karachi homes &amp; businesses.
+          </p>
+          <div class="hero-ctas">
+            <a href="#calculator" class="btn btn-amber">⚡ Calculate My Solar Size</a>
+            <a href="https://wa.me/923062800348?text=Assalam-o-Alaikum!%20Main%20apni%20roof%20ka%20Free%20Site%20Survey%20book%20karna%20chahta%20hoon." target="_blank" class="btn btn-ghost">Book Free Site Survey</a>
+          </div>
+          <div class="hero-trust">
+            <div class="trust-item">
+              <strong>5.0 ★</strong>
+              <span>Google Rating</span>
+            </div>
+            <div class="trust-item">
+              <strong>25 Yrs</strong>
+              <span>Panel Warranty</span>
+            </div>
+            <div class="trust-item">
+              <strong>48 Hrs</strong>
+              <span>Fast Installation</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="hc-top">
+            <h3>Live Customer Savings Preview</h3>
+            <span class="hc-badge">NET METERING</span>
+          </div>
+          <div class="hc-big">
+            <span>Typical 10kW Home Savings</span>
+            <strong>Rs. 65,000 / mo</strong>
+            <small>Zero daytime K-Electric stress • ~2.0–2.5 yr payback</small>
+          </div>
+          <div class="hc-rows">
+            <div class="hc-row"><span>System Type</span><strong>On-Grid / Hybrid</strong></div>
+            <div class="hc-row"><span>Panels Used</span><strong>580W N-Type Bifacial</strong></div>
+            <div class="hc-row"><span>Lead Engineer</span><strong>Engr. Adeel Saleem</strong></div>
+            <div class="hc-row"><span>Direct Office</span><strong>PECHS Block 2, Karachi</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE SOLAR CALCULATOR -->
+    <section id="calculator">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker">Interactive Lead Generator</div>
+          <h2>Instant Solar kW &amp; Bill Calculator</h2>
+          <p>Customers apna monthly bill slide karein, foran system size aur savings dekhein, aur 1 click mein direct aapke WhatsApp par qualified quote request bhejein.</p>
+        </div>
+
+        <div class="calc-wrap">
+          <div>
+            <div class="calc-label">
+              <span>Your Average Monthly Electricity Bill</span>
+              <strong id="billDisplay">Rs. 60,000</strong>
+            </div>
+            <input type="range" id="billRange" min="15000" max="300000" step="5000" value="60000" />
+            <div class="quick-bills">
+              <button class="chip" data-val="30000">Rs. 30k</button>
+              <button class="chip active" data-val="60000">Rs. 60k</button>
+              <button class="chip" data-val="100000">Rs. 100k</button>
+              <button class="chip" data-val="180000">Rs. 180k</button>
+              <button class="chip" data-val="250000">Rs. 250k</button>
+            </div>
+
+            <div class="mode-toggle">
+              <button class="mode-btn active" id="modeOnGrid" data-mode="ongrid">
+                On-Grid (Net Metering)
+                <small>Best ROI • Sell extra units to KE</small>
+              </button>
+              <button class="mode-btn" id="modeHybrid" data-mode="hybrid">
+                Hybrid + Lithium Battery
+                <small>Net Metering + Load-shedding backup</small>
+              </button>
+            </div>
+
+            <div class="calc-note">
+              💡 Estimates are based on typical Karachi peak-sun generation (~4.3 units/kW/day). Final quotation is confirmed after a free site inspection by Engr. Adeel Saleem.
+            </div>
+          </div>
+
+          <div class="calc-result">
+            <div>
+              <div class="res-head">
+                <span>Recommended System</span>
+                <strong id="kwOut">10 kW On-Grid</strong>
+              </div>
+              <div class="res-grid" style="margin-top: 16px;">
+                <div class="res-box highlight">
+                  <span>Monthly Savings</span>
+                  <strong id="moSave">Rs. 54,000</strong>
+                </div>
+                <div class="res-box">
+                  <span>Annual Savings</span>
+                  <strong id="yrSave">Rs. 6.48 Lac</strong>
+                </div>
+                <div class="res-box">
+                  <span>580W Panels Needed</span>
+                  <strong id="panelsOut">18 Panels</strong>
+                </div>
+                <div class="res-box">
+                  <span>Est. Investment</span>
+                  <strong id="costOut">Rs. 12.8 Lac</strong>
+                </div>
+                <div class="res-box">
+                  <span>Est. Payback Period</span>
+                  <strong id="paybackOut">2.0 Years</strong>
+                </div>
+                <div class="res-box">
+                  <span>Roof Space Needed</span>
+                  <strong id="roofOut">~650 sq ft</strong>
+                </div>
+              </div>
+            </div>
+
+            <a id="waQuoteBtn" class="btn btn-primary" href="#" target="_blank" style="width:100%; font-size:15px;">
+              📲 Send This Exact Estimate on WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PACKAGES -->
+    <section id="packages" style="background: #f1f5f9;">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker">Turnkey Solutions</div>
+          <h2>Popular Karachi Solar Packages</h2>
+          <p>A-Grade hardware, engineered galvanized structures, DC/AC surge protection, and complete AEDB Net Metering documentation included.</p>
+        </div>
+
+        <div class="pkg-grid">
+          <div class="pkg-card">
+            <div>
+              <h3>5 kW Smart Home</h3>
+              <div class="pkg-sub">Ideal for 1–2 AC portions • Bill Rs. 25k–40k</div>
+              <div class="pkg-price">On-Grid / Hybrid <small>• Custom Quote</small></div>
+              <ul class="pkg-list">
+                <li>9× Tier-1 580W N-Type Bifacial Panels</li>
+                <li>Huawei / Growatt / Sungrow Inverter</li>
+                <li>L2 Elevated / Flush Galvanized Structure</li>
+                <li>Complete Earthing &amp; AC/DC Protection</li>
+                <li>Net Metering Ready Wiring</li>
+              </ul>
+            </div>
+            <a class="btn btn-primary" href="https://wa.me/923062800348?text=Assalam-o-Alaikum%2C%20mujhe%205kW%20Solar%20Package%20ki%20details%20aur%20price%20chahiye." target="_blank">Get 5kW Quote</a>
+          </div>
+
+          <div class="pkg-card popular">
+            <div class="pop-tag">MOST POPULAR</div>
+            <div>
+              <h3>10 kW Family Pro</h3>
+              <div class="pkg-sub">Ideal for 2–4 AC homes • Bill Rs. 55k–85k</div>
+              <div class="pkg-price">Best Seller <small>• Net Metering Ready</small></div>
+              <ul class="pkg-list">
+                <li>18× Tier-1 580W N-Type Bifacial Panels</li>
+                <li>10kW Dual-MPPT Smart Wi-Fi Inverter</li>
+                <li>AEDB &amp; KE Net Metering File Processing</li>
+                <li>Mobile App Real-Time Generation Monitor</li>
+                <li>1-Year Free Cleaning &amp; Support Check</li>
+              </ul>
+            </div>
+            <a class="btn btn-amber" href="https://wa.me/923062800348?text=Assalam-o-Alaikum%2C%20mujhe%2010kW%20Solar%20Package%20ki%20details%20aur%20price%20chahiye." target="_blank">Get 10kW Quote</a>
+          </div>
+
+          <div class="pkg-card">
+            <div>
+              <h3>15 kW+ Commercial</h3>
+              <div class="pkg-sub">Villas, Offices &amp; Factories • Bill Rs. 1 Lac+</div>
+              <div class="pkg-price">Turnkey EPC <small>• Full Engineering</small></div>
+              <ul class="pkg-list">
+                <li>26×+ Tier-1 580W Bifacial Solar Array</li>
+                <li>3-Phase Industrial String / Hybrid Inverter</li>
+                <li>Custom 3D Shading &amp; Load Analysis</li>
+                <li>Heavy-Duty Wind-Resistant Structure</li>
+                <li>Priority Maintenance SLA Contract</li>
+              </ul>
+            </div>
+            <a class="btn btn-primary" href="https://wa.me/923062800348?text=Assalam-o-Alaikum%2C%20mujhe%2015kW%2B%20Commercial%20Solar%20Package%20ki%20details%20chahiye." target="_blank">Get 15kW+ Quote</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section id="process">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker">How It Works</div>
+          <h2>From Electricity Bill To Zero Tension in 4 Steps</h2>
+          <p>Smooth engineering workflow managed end-to-end by Power Energies Pvt Ltd.</p>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">01</div>
+            <h4>Free Site Survey</h4>
+            <p>Hamari team PECHS/Karachi mein aapki roof, load profile, aur K-Electric bill analyze karti hai.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">02</div>
+            <h4>3D Design &amp; Proposal</h4>
+            <p>Transparent itemized BOQ — exact panel count, inverter brand, warranty aur payback report.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">03</div>
+            <h4>Clean 48-Hr Install</h4>
+            <p>Weatherproof conduit cabling, proper earthing, aur strong galvanized mounting structure.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">04</div>
+            <h4>Net Metering &amp; Live App</h4>
+            <p>Bi-directional meter approval + phone app par live solar units aur daily savings track karein.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section id="reviews" style="background: #f1f5f9;">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker">5.0 ★ Google Rated</div>
+          <h2>Trusted By Karachi Homeowners</h2>
+          <p>Real layout preview — aapke Google Business reviews yahan automatically sync aur highlight honge.</p>
+        </div>
+        <div class="reviews-grid">
+          <div class="rev-card">
+            <div class="stars">★★★★★</div>
+            <p>“Bohot professional team hai. Engr. Adeel Saleem ne khud roof design samjhaya aur clean installation ki. Ab hamara bill zero ke qareeb hai.”</p>
+            <div class="rev-author">Verified Google Review<span>PECHS, Karachi</span></div>
+          </div>
+          <div class="rev-card">
+            <div class="stars">★★★★★</div>
+            <p>“10kW system time par install hua, wiring aur earthing bilkul neat thi. Mobile app se daily solar production check karna bohot easy hai.”</p>
+            <div class="rev-author">Residential Client<span>Bahadurabad, Karachi</span></div>
+          </div>
+          <div class="rev-card">
+            <div class="stars">★★★★★</div>
+            <p>“After-sales support aur net metering guidance superb rahi. Transparent pricing aur original Tier-1 panels mile.”</p>
+            <div class="rev-author">Commercial Client<span>Tariq Road, Karachi</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section style="padding: 56px 0 24px;">
+      <div class="container">
+        <div class="cta-band">
+          <div>
+            <h2>Ready To Stop Paying Heavy K-Electric Bills?</h2>
+            <p>Get a free site survey &amp; honest engineering quote directly from Power Energies Pvt Ltd, PECHS Karachi.</p>
+          </div>
+          <a href="https://wa.me/923062800348?text=Assalam-o-Alaikum%20Power%20Energies!%20Mujhe%20free%20solar%20consultation%20aur%20site%20survey%20chahiye." target="_blank" class="btn btn-amber" style="font-size:15px; padding:14px 24px;">
+            💬 Chat on WhatsApp (+92 306 2800348)
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="foot-grid">
+        <div>
+          <strong style="color:#fff; font-size:17px;">Power Energies Pvt Ltd</strong>
+          <p style="margin-top:6px; max-width:360px;">Office 19, Zulljalal Center, Main Tariq Rd, Block 2 P.E.C.H.S., Karachi, 75400, Pakistan</p>
+        </div>
+        <div>
+          <strong style="color:#fff;">Direct Contact</strong>
+          <p style="margin-top:6px;">📞 +92 306 2800348</p>
+          <p>🕒 Mon – Sat • 10:00 AM – 8:00 PM</p>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© 2026 Power Energies Pvt Ltd (Demo Concept Preview)</span>
+        <span>Website Mockup &amp; Interactive Calculator designed by <a href="https://lumasofts.com" target="_blank">Luma Softs</a> • +92 313 6661921</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const billRange = document.getElementById("billRange");
+    const billDisplay = document.getElementById("billDisplay");
+    const chips = document.querySelectorAll(".chip");
+    const modeBtns = document.querySelectorAll(".mode-btn");
+    const kwOut = document.getElementById("kwOut");
+    const moSave = document.getElementById("moSave");
+    const yrSave = document.getElementById("yrSave");
+    const panelsOut = document.getElementById("panelsOut");
+    const costOut = document.getElementById("costOut");
+    const paybackOut = document.getElementById("paybackOut");
+    const roofOut = document.getElementById("roofOut");
+    const waQuoteBtn = document.getElementById("waQuoteBtn");
+
+    let mode = "ongrid";
+
+    function fmtRs(n) {
+      return "Rs. " + Math.round(n).toLocaleString("en-PK");
+    }
+
+    function recalc() {
+      const bill = Number(billRange.value);
+      billDisplay.textContent = fmtRs(bill);
+
+      // Estimate required kW (realistic Karachi KE slab ~Rs 7,500 bill offset per kW ≈ 125–130 units/kW/mo)
+      let rawKw = bill / 7500;
+      const tiers = [3, 5, 6, 7, 10, 12, 15, 20, 25, 30, 40, 50];
+      const kw = tiers.find(t => t >= rawKw) || Math.ceil(rawKw / 5) * 5;
+
+      // Quick fix for realistic Rs 75k->10kW, 100k->15kW, 60k->10kW, 30k->5kW display
+      const panels = Math.ceil((kw * 1000) / 580);
+      const saveFactor = mode === "hybrid" ? 0.92 : 0.90;
+      const monthlySavings = Math.round(bill * saveFactor);
+      const annualSavings = monthlySavings * 12;
+
+      // Approximate indicative PKR per kW turnkey estimate
+      const ratePerKw = mode === "hybrid" ? 168000 : 128000;
+      const estCost = kw * ratePerKw;
+      const paybackYrs = (estCost / Math.max(annualSavings, 1)).toFixed(1);
+      const roofSqFt = Math.round(panels * 36);
+
+      const modeLabel = mode === "hybrid" ? "Hybrid" : "On-Grid";
+      kwOut.textContent = `${kw} kW ${modeLabel}`;
+      moSave.textContent = fmtRs(monthlySavings);
+      yrSave.textContent = `Rs. ${(annualSavings / 100000).toFixed(2)} Lac`;
+      panelsOut.textContent = `${panels} Panels`;
+      costOut.textContent = `Rs. ${(estCost / 100000).toFixed(1)} Lac`;
+      paybackOut.textContent = `${paybackYrs} Years`;
+      roofOut.textContent = `~${roofSqFt} sq ft`;
+
+      const waMsg = encodeURIComponent(
+        `Assalam-o-Alaikum Engr. Adeel Saleem! Maine Power Energies Solar Calculator par estimate check kiya:\n` +
+        `• Monthly Bill: ${fmtRs(bill)}\n` +
+        `• Recommended System: ${kw} kW ${modeLabel} (${panels}x 580W Panels)\n` +
+        `• Est. Monthly Savings: ${fmtRs(monthlySavings)}\n` +
+        `Please exact quotation & free site survey timing share kar dein.`
+      );
+      waQuoteBtn.href = `https://wa.me/923062800348?text=${waMsg}`;
+
+      chips.forEach(c => c.classList.toggle("active", Number(c.dataset.val) === bill));
+    }
+
+    billRange.addEventListener("input", recalc);
+    chips.forEach(c => c.addEventListener("click", () => {
+      billRange.value = c.dataset.val;
+      recalc();
+    }));
+    modeBtns.forEach(b => b.addEventListener("click", () => {
+      mode = b.dataset.mode;
+      modeBtns.forEach(x => x.classList.toggle("active", x === b));
+      recalc();
+    }));
+
+    recalc();
+  </script>
+</body>
+</html>
